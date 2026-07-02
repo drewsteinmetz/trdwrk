@@ -10,38 +10,12 @@ export default function FeedPage() {
     return (
         <div className="grid gap-6 xl:grid-cols-[1.3fr_0.7fr]">
             <div className="space-y-6">
-                <section className="rounded-[28px] border border-yellow-500/30 bg-gradient-to-r from-yellow-500/15 via-zinc-950 to-black p-6 shadow-[0_0_40px_rgba(234,179,8,0.08)]">
-                    <div className="mb-3 flex items-center justify-between gap-4">
-                        <div className="text-xl font-black text-yellow-400 md:text-2xl">
-                            🔥 INSTALL OF THE WEEK
-                        </div>
-                        <div className="rounded-full border border-yellow-500/30 bg-yellow-500/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-yellow-300">
-                            #1 This Week
-                        </div>
-                    </div>
-
-                    <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
-                        <div className="relative h-72 overflow-hidden rounded-2xl border border-yellow-500/20 bg-[radial-gradient(circle_at_top_left,rgba(250,204,21,0.20),transparent_30%),linear-gradient(135deg,rgba(234,179,8,0.18),rgba(10,10,10,0.85))]">
-                            <div className="absolute left-4 top-4 rounded-full bg-black/50 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-yellow-300">
-                                Winning Install Photo
-                            </div>
-                            <div className="absolute inset-0 flex items-center justify-center text-lg text-zinc-500">
-                                [Winning Install]
-                            </div>
-                            <div className="absolute bottom-4 left-4 rounded-full bg-emerald-500/15 px-3 py-1 text-sm font-bold text-emerald-300">
-                                Field Score 97
-                            </div>
-                        </div>
-
-                        <PortfolioCard
-                            title="Perfect switchgear install"
-                            author="@PipeSavage"
-                            trade="Electrical"
-                            description="Dead-even gear faces, clean terminations, matching bends, and labeling that doesn't look like it survived a tornado."
-                        />
-                    </div>
-                </section>
-
+                <InstallOfWeekCard
+                    title="Perfect switchgear install"
+                    author="@PipeSavage"
+                    trade="Electrical"
+                    description="Dead-even gear faces, clean terminations, matching bends, and labeling that doesn't look like it survived a tornado."
+                />
                 <section className="rounded-[28px] border border-zinc-800 bg-zinc-950/80 p-6">
                     <div className="mb-4 flex items-center justify-between">
                         <h3 className="text-xl font-black">Latest from the field</h3>
