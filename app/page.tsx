@@ -1,5 +1,6 @@
 "use client";
-
+import Badge from "@/components/shared/Badge";
+import StatBox from "@/components/shared/StatBox";
 import { useState } from "react";
 import Header from "@/components/Header";
 import FeedPage from "@/components/FeedPage";
@@ -142,9 +143,9 @@ function ProfilePage() {
             <div className="text-sm text-zinc-400">@PipeSavage</div>
             <h2 className="text-3xl font-black">Top 1% Electrician</h2>
             <div className="mt-2 flex flex-wrap gap-2">
-              <Badge text="🔥 ELITE" color="yellow" />
-              <Badge text="🏆 3 Wins" color="emerald" />
-              <Badge text="⚖️ AHJ Approved" color="sky" />
+              <Badge>🔥 ELITE</Badge>
+              <Badge>🏆 3 Wins</Badge>
+              <Badge>⚖️ AHJ Approved</Badge>
             </div>
           </div>
 
@@ -221,26 +222,6 @@ function Panel({
     </section>
   );
 }
-function Badge({
-  text,
-  color,
-}: {
-  text: string;
-  color: "yellow" | "emerald" | "sky";
-}) {
-  const styles =
-    color === "yellow"
-      ? "bg-yellow-500/10 text-yellow-400 border-yellow-500/20"
-      : color === "emerald"
-        ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
-        : "bg-sky-500/10 text-sky-400 border-sky-500/20";
-
-  return (
-    <span className={`rounded-full border px-3 py-1 text-sm font-bold ${styles}`}>
-      {text}
-    </span>
-  );
-}
 function ActionBtn({
   label,
   secondary,
@@ -257,22 +238,6 @@ function ActionBtn({
     >
       {label}
     </button>
-  );
-}
-function StatBox({
-  label,
-  value,
-  accent,
-}: {
-  label: string;
-  value: string;
-  accent: string;
-}) {
-  return (
-    <div className="rounded-2xl border border-zinc-800 bg-black/30 p-4">
-      <div className="text-xs uppercase tracking-[0.18em] text-zinc-500">{label}</div>
-      <div className={`mt-2 text-2xl font-black ${accent}`}>{value}</div>
-    </div>
   );
 }
 function PortfolioCard({ title }: { title: string }) {
