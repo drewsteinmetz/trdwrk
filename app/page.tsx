@@ -3,6 +3,7 @@ import Badge from "@/components/shared/Badge";
 import StatBox from "@/components/shared/StatBox";
 import { useState } from "react";
 import Header from "@/components/Header";
+import ShopGremlin from "@/components/ShopGremlin";
 import FeedPage from "@/components/FeedPage";
 type Tab = "feed" | "compete" | "post" | "ahj" | "profile";
 
@@ -21,6 +22,7 @@ export default function Home() {
         {activeTab === "post" && <PostPage />}
         {activeTab === "ahj" && <AhjPage />}
         {activeTab === "profile" && <ProfilePage />}
+        <ShopGremlin key={activeTab} tab={activeTab} />
       </div>
     </main>
   );
