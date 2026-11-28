@@ -53,3 +53,17 @@ body {
 @keyframes gremlin-coffee{0%,75%,100%{transform:rotate(0)}85%,92%{transform:translate(12px,-23px) rotate(18deg)}}
 @media(max-width:600px){.gremlin-roamer[data-stop]{left:0}.gremlin-guide{min-height:200px}}
 @media(prefers-reduced-motion:reduce){.gremlin-roamer{transition:none}.gremlin-guide *{animation:none!important}}
+
+.gremlin-guide.gremlin-live{position:static;min-height:0;margin:0;border:0;overflow:visible}
+.gremlin-live .gremlin-toggle{position:fixed;bottom:12px;right:12px;top:auto;z-index:40;background:#202326;border:1px solid #666;padding:8px}
+.gremlin-live .gremlin-roamer{position:fixed;bottom:auto;width:110px;display:block;z-index:35;pointer-events:none;transition:left 1.4s ease-in-out,top 1.4s ease-in-out}
+.gremlin-live .gremlin-character{pointer-events:auto;width:110px}
+.gremlin-live .gremlin-speech{position:absolute;right:105px;bottom:22px;width:145px;margin:0;pointer-events:auto;opacity:0;transition:opacity .2s}
+.gremlin-live .gremlin-roamer:hover .gremlin-speech,.gremlin-live .gremlin-roamer:focus-within .gremlin-speech{opacity:1}
+.gremlin-live .gremlin-leg-a,.gremlin-live .gremlin-leg-b{animation:none}
+.gremlin-live [data-walking="true"] .gremlin-leg-a{animation:gremlin-step .35s alternate infinite}
+.gremlin-live [data-walking="true"] .gremlin-leg-b{animation:gremlin-step .35s alternate-reverse infinite}
+.gremlin-live [data-paused="true"] *{animation-play-state:paused!important}
+.gremlin-live [data-stop="2"] .gremlin-character svg{transform:translateY(12px) rotate(-7deg)}
+@media(max-width:767px){.gremlin-live .gremlin-roamer,.gremlin-live .gremlin-toggle{display:none}}
+@media(prefers-reduced-motion:reduce){.gremlin-live .gremlin-roamer{transition:none}.gremlin-live .gremlin-roamer *{animation:none!important}}
