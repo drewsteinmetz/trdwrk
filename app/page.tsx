@@ -10,7 +10,7 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState<Tab>("feed");
 
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="trd-shell min-h-screen">
       <div className="mx-auto max-w-[1600px] px-4 py-6 md:px-6">
         <Header
           activeTab={activeTab}
@@ -29,7 +29,7 @@ function CompetePage() {
   return (
     <div className="space-y-6">
       <section className="rounded-[28px] border border-yellow-500/30 bg-gradient-to-r from-yellow-500/15 to-black p-6">
-        <h2 className="text-3xl font-black text-yellow-400">Install of the Week</h2>
+        <h2 className="text-3xl font-black text-orange-400">Install of the Week</h2>
         <p className="mt-2 max-w-3xl text-zinc-300">
           This is where the best work in the trades gets posted, rated, roasted,
           and remembered.
@@ -45,12 +45,12 @@ function CompetePage() {
           <div key={user} className="rounded-[28px] border border-zinc-800 bg-zinc-950/80 p-5">
             <div className="h-48 rounded-2xl bg-gradient-to-br from-yellow-500/20 to-black" />
             <div className="mt-4 flex items-center justify-between">
-              <div className="text-2xl font-black text-yellow-400">{place}</div>
+              <div className="text-2xl font-black text-orange-400">{place}</div>
               <div className="text-xl font-black text-emerald-400">{score}</div>
             </div>
             <div className="mt-2 text-sm text-zinc-400">{user}</div>
             <div className="mt-1 text-lg font-bold">{title}</div>
-            <button className="mt-4 rounded-full bg-yellow-500 px-4 py-2 text-sm font-bold text-black">
+            <button className="mt-4 rounded-full bg-orange-500 px-4 py-2 text-sm font-bold text-black">
               Vote now
             </button>
           </div>
@@ -115,7 +115,7 @@ function AhjPage() {
             </div>
           </div>
           <div className="rounded-2xl border border-zinc-800 bg-black/30 p-4">
-            <div className="text-sm text-yellow-400">Verified AHJ</div>
+            <div className="text-sm text-orange-400">Verified AHJ</div>
             <div className="mt-2 text-lg font-bold">City of Phoenix Electrical Inspector</div>
             <p className="mt-3 text-zinc-300">
               Depends on the installation details and separation requirements. This should be handled with code compliance first, convenience second.
@@ -156,7 +156,7 @@ function ProfilePage() {
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-3">
-          <StatBox label="Best Install" value="97" accent="text-yellow-400" />
+          <StatBox label="Best Install" value="97" accent="text-orange-400" />
           <StatBox label="Profile Views" value="2.8k" accent="text-sky-400" />
           <StatBox label="Contractor Interest" value="4" accent="text-emerald-400" />
         </div>
@@ -233,7 +233,7 @@ function ActionBtn({
     <button
       className={`rounded-full px-4 py-2 text-sm font-bold transition ${secondary
         ? "bg-slate-800 text-white hover:bg-slate-700"
-        : "bg-yellow-500 text-black hover:bg-yellow-400"
+        : "bg-orange-500 text-black hover:bg-orange-400"
         }`}
     >
       {label}
