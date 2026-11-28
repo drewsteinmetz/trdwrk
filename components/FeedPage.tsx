@@ -1,5 +1,3 @@
-import Image from "next/image";
-import gremlin from "../3f5015c1-1318-4a53-b27a-f659a8beddaa.png";
 import RightSidebar from "./shared/RightSidebar";
 import LatestFromFieldSection from "./shared/LatestFromFieldSection";
 import InstallOfWeekCard from "./shared/InstallOfWeekCard";
@@ -16,7 +14,7 @@ export default function FeedPage() {
  return (
  <div className="space-y-6">
  <section className="trd-hero relative overflow-hidden border p-6 md:p-8">
- <div className="grid items-center gap-6 md:grid-cols-[1fr_0.8fr]"><div>
+ <div>
  <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-400">The field / EST. 2026</p>
  <h2 className="mt-3 trd-heading text-4xl text-amber-100 md:text-5xl">Built by the trades.</h2>
  <p className="mt-2 text-xl font-bold text-orange-400">Built right. Built strong. No compromise.</p>
@@ -26,7 +24,7 @@ export default function FeedPage() {
  <p className="mt-2 font-bold text-amber-100">{challenge}</p>
  <p className="mt-1 text-sm text-zinc-400">Coffee. Tools. Chaos. Quality is non-negotiable.</p>
  </div>
- </div><div className="trd-mascot relative mx-auto aspect-[4/3] w-full max-w-[300px] overflow-hidden"><Image src={gremlin} alt="Original TRDWRKS Shop Gremlin with coffee and tools" className="h-full w-full object-cover object-top" priority /></div></div>
+ </div>
  </section>
  <div className="trd-grid grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
  <div className="space-y-6">
