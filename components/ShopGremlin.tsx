@@ -1,7 +1,7 @@
 "use client";
 import {useState,useEffect} from "react";
-type Tab="feed"|"compete"|"post"|"ahj"|"profile";
-const lines:Record<Tab,string>={feed:"Coffee first. Show me your cleanest work.",compete:"Time to earn those bragging rights.",post:"Show the details. Good work deserves proof.",ahj:"Check the code, not the rumor mill.",profile:"Build a reputation worth showing off."};
+import type {Tab} from "./Header";
+const lines:Record<Tab,string>={feed:"Coffee first. Show me your cleanest work.",compete:"Time to earn those bragging rights.",post:"Show the details. Good work deserves proof.",ahj:"Check the code, not the rumor mill.",profile:"Build a reputation worth showing off.",toolbox:"Share what works across the trades.",jobs:"Good crews build great work.",notifications:"You've got field updates.",admin:"Keep the shop clean."};
 export default function ShopGremlin({tab}:{tab:Tab}){
  const [step,setStep]=useState(0);
  const [paused,setPaused]=useState(false);

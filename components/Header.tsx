@@ -1,19 +1,24 @@
 import Image from "next/image";
 import metallic from "../b6a458f3-100d-4a1b-8599-3c438e7b98f0.png";
-type Tab = "feed" | "compete" | "post" | "ahj" | "profile";
+export type Tab = "feed" | "compete" | "post" | "ahj" | "profile" | "toolbox" | "jobs" | "notifications" | "admin";
 
 type HeaderProps = {
     activeTab: Tab;
     setActiveTab: (tab: Tab) => void;
+    admin?: boolean;
 };
 
-export default function Header({ activeTab, setActiveTab }: HeaderProps) {
+export default function Header({ activeTab, setActiveTab, admin }: HeaderProps) {
     const tabs: { key: Tab; label: string }[] = [
         { key: "feed", label: "FEED" },
         { key: "compete", label: "COMPETE" },
         { key: "post", label: "POST" },
         { key: "ahj", label: "AHJ" },
         { key: "profile", label: "PROFILE" },
+        { key: "toolbox", label: "TOOLBOX" },
+        { key: "jobs", label: "JOBS" },
+        { key: "notifications", label: "ALERTS" },
+        ...(admin ? [{ key: "admin" as const, label: "ADMIN" }] : []),
     ];
 
     return (

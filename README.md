@@ -1,36 +1,19 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TRDWRKS
 
-## Getting Started
+Community for all trades, with field posts, craftsmanship ratings, portfolios, competitions, jobs, verified AHJ Q&A, Toolbox resources and moderation.
 
-First, run the development server:
+## Local development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install Node.js 22+ and run `npm ci`.
+2. Copy `.env.example` to `.env.local` and populate the Supabase project URL and publishable/anon key. Never use a service-role key in the browser.
+3. Apply the SQL files in `supabase/migrations` in order to a Supabase project (or use the Supabase CLI with a linked project). The first three migrations may already be applied; apply only outstanding migrations.
+4. Enable email/password authentication and configure the development and production site URLs and email redirect allowlist in Supabase.
+5. Run `npm run dev` and create an account and profile. An authorized database operator can bootstrap the first administrator using `insert into public.admins(user_id) values ('<profile UUID>');` in the SQL editor. Grant AHJ verification only after independently confirming identity and jurisdiction.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Checks
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+For live acceptance testing, use separate member, inspector and admin accounts. Verify profile creation, uploads, cross-account reactions/comments, one rating per non-owner, competition entries and ranking, portfolio, job application visibility, AHJ verification, reporting and moderation, and private notifications. Check that unauthorized writes are denied by RLS. No production connection is assumed by this repository.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ratings accept integers 1–10 and calculate a score out of 100: craftsmanship 25%, code 30%, layout 25%, cleanliness 20%. Competition scores include ratings received during the scheduled period. Toolbox and competition content is curated through Admin. Photos are private to authenticated members and use time-limited signed URLs.
