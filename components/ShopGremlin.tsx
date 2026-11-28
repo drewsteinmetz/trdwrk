@@ -6,11 +6,15 @@ export default function ShopGremlin({tab}:{tab:Tab}){
  const [step,setStep]=useState(0);
  const [paused,setPaused]=useState(false);
  const [hidden,setHidden]=useState(false);
+ const [pos,setPos]=useState({x:0,y:0,ready:false});
+ const [walking,setWalking]=useState(false);
+ useEffect(()=>{const measure=()=>{const root=document.querySelector(".trd-shell");if(!root)return;const targets=Array.from(root.querySelectorAll("header, section")).filter(el=>{const r=el.getBoundingClientRect();return r.width>240&&r.top>=110&&r.top<window.innerHeight-50});const el=targets[step%Math.max(1,targets.length)];if(!el||window.innerWidth<768){setPos({x:0,y:0,ready:false});return}const r=el.getBoundingClientRect();setPos({x:Math.max(8,Math.min(window.innerWidth-120,r.right-120)),y:Math.max(8,r.top-105),ready:true})};measure();window.addEventListener("scroll",measure,{passive:true});window.addEventListener("resize",measure);return()=>{window.removeEventListener("scroll",measure);window.removeEventListener("resize",measure)}},[step,tab,hidden]);
+ useEffect(()=>{const start=window.setTimeout(()=>setWalking(true),0);const stop=window.setTimeout(()=>setWalking(false),1400);return()=>{window.clearTimeout(start);window.clearTimeout(stop)}},[step]);
  useEffect(()=>{if(paused||hidden||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const t=window.setInterval(()=>setStep(s=>(s+1)%3),12000);return()=>window.clearInterval(t)},[paused,hidden]);
- return <aside aria-label="Shop Gremlin guide" className="gremlin-guide">
+ return <aside aria-label="Shop Gremlin guide" className="gremlin-guide gremlin-live">
  <button className="gremlin-toggle" onClick={()=>setHidden(h=>!h)}>{hidden?"Show Shop Gremlin":"Hide Shop Gremlin"}</button>
- {!hidden&&<div className="gremlin-roamer" data-stop={step}>
- <div className="gremlin-speech">{lines[tab]}<button onClick={()=>setPaused(p=>!p)}>{paused?"Resume":"Pause"} roaming</button></div>
+ {!hidden&&<div className="gremlin-roamer" data-stop={step} data-walking={walking&&!paused} data-paused={paused} style={{left:pos.x,top:pos.y,visibility:pos.ready?"visible":"hidden"}}>
+ <div className="gremlin-speech">{step===0?lines[tab]:step===1?(tab==="compete"?"Polishing the trophy. Earn it.":tab==="ahj"?"Inspection time. Where is my clipboard?":"Checking the details. No shortcuts."): "Anybody seen my 10mm socket?"}<button onClick={()=>setPaused(p=>!p)}>{paused?"Resume":"Pause"} roaming</button></div>
  <button className="gremlin-character" aria-label="Move Shop Gremlin to next spot" onClick={()=>setStep(s=>(s+1)%3)}>
  <svg viewBox="0 0 160 190" role="img" aria-label="Green shop gremlin in work overalls and cap">
  <g stroke="#171a16" strokeWidth="3" strokeLinejoin="round">
@@ -31,6 +35,6 @@ export default function ShopGremlin({tab}:{tab:Tab}){
  <path fill="#647b43" d="M80 57l-10 18 19 1z"/>
  <path fill="#29221a" d="M58 81q23 15 45-3-10 24-31 17z"/><path fill="#eee5c9" d="M65 85l6 9 4-7m15 0 5 5 3-9"/>
  <g className="gremlin-mug"><path fill="#c4c3b8" d="M15 104h27v30H15z"/><path fill="none" stroke="#c4c3b8" strokeWidth="5" d="M15 109Q0 105 4 120l11 5"/><path stroke="#c76a29" d="M20 114h17m-17 5h17"/></g>
- </g></svg></button></div>}
+ {step===1&&tab==="compete"&&<g fill="#d9a443"><path d="M115 99h24v15q-12 15-24 0zM125 120h5v13h-5zM119 133h17v5h-17z"/><path fill="none" stroke="#d9a443" d="M115 102h-7q0 15 10 15m21-15h7q0 15-10 15"/></g>}{step===1&&tab==="ahj"&&<g><rect x="108" y="100" width="34" height="42" rx="3" fill="#b18b59"/><rect x="113" y="106" width="24" height="30" fill="#eee5c9"/><path d="M117 114h16m-16 7h16m-16 7h10" stroke="#343b40"/></g>}</g></svg></button></div>}
  </aside>
 }
