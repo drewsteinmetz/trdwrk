@@ -24,3 +24,15 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* TRDWRKS: restrained industrial materials */
+.trd-shell { color:#e8e0d2; background-color:#17191b; background-image:linear-gradient(115deg,rgba(15,17,19,.87),rgba(25,28,30,.91)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%237d8388' stroke='%23090a0b' stroke-width='2'%3E%3Cpath d='M5 22 22 5 27 10 10 27Z M37 54 54 37 59 42 42 59Z M37 10 42 5 59 22 54 27Z M5 42 10 37 27 54 22 59Z'/%3E%3C/g%3E%3C/svg%3E"); }
+.trd-shell section { border-radius:12px; border-color:#41464a; background-color:#202326; box-shadow:0 1px 0 #ffffff12 inset,0 5px 18px #0003; }
+.trd-shell header { padding:18px; border:1px solid #53585c; border-radius:10px; background:repeating-linear-gradient(0deg,#ffffff03 0px,#ffffff03 1px,transparent 1px,transparent 3px),linear-gradient(110deg,#34393d,#202326); }
+.trd-shell button { border-radius:6px; }
+.trd-shell button:focus-visible { outline:2px solid #ef9b59; outline-offset:3px; }
+.trd-shell .trd-hero { background:linear-gradient(110deg,#292e32,#17191b); }
+.trd-shell .trd-challenge { background:#191c1e; border-left:3px solid #cf641c; }
+.trd-shell .trd-heading { letter-spacing:-.035em; font-weight:800; }
+.trd-shell .trd-grid > * { min-width:0; }
+.trd-shell .trd-mascot { background:#080909; border:1px solid #45494b; border-radius:12px; }
