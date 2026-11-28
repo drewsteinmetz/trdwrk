@@ -17,12 +17,13 @@ export default function Header({ activeTab, setActiveTab }: HeaderProps) {
     return (
         <header className="mb-6 flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div>
-                <h1 className="text-4xl font-black tracking-widest text-yellow-400 md:text-5xl">
-                    TRDWRK
+                <h1 className="text-4xl font-black italic tracking-tight text-amber-100 md:text-5xl">
+                    TRDWRKS
                 </h1>
                 <p className="mt-1 text-sm uppercase tracking-[0.25em] text-zinc-500">
-                    Show your work. Earn your name.
+                    Built right. Built strong. No compromise.
                 </p>
+                <p className="mt-2 text-xs font-bold tracking-widest text-amber-500">EST. 2026 / ALL TRADES. ONE STANDARD.</p>
             </div>
 
             <div className="flex flex-wrap gap-3">
