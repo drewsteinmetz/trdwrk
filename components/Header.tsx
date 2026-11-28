@@ -19,10 +19,10 @@ export default function Header({ activeTab, setActiveTab }: HeaderProps) {
     return (
         <header className="mb-6 flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex items-center gap-4"><div className="relative h-16 w-20 shrink-0 overflow-hidden bg-black"><Image src={metallic} alt="Metallic TW emblem" className="absolute max-w-none" style={{width:350,height:525,left:-34,top:-202}} /></div><div>
-                <h1 className="text-4xl font-black italic tracking-tight text-amber-100 md:text-5xl">
+                <h1 className="text-3xl font-black tracking-tight text-amber-100 md:text-4xl">
                     TRDWRKS
                 </h1>
-                <p className="mt-1 text-sm uppercase tracking-[0.25em] text-zinc-500">
+                <p className="mt-1 text-sm uppercase tracking-[0.25em] text-zinc-300">
                     Built right. Built strong. No compromise.
                 </p>
                 <p className="mt-2 text-xs font-bold tracking-widest text-amber-500">EST. 2026 / ALL TRADES. ONE STANDARD.</p>
@@ -33,7 +33,7 @@ export default function Header({ activeTab, setActiveTab }: HeaderProps) {
                     <button
                         key={item.key}
                         onClick={() => setActiveTab(item.key)}
-                        className={`rounded-full px-5 py-3 text-sm font-bold transition ${activeTab === item.key
+                        className={`rounded-md px-4 py-3 text-sm font-bold transition ${activeTab === item.key
                                 ? "bg-orange-500 text-black"
                                 : "bg-zinc-900 text-amber-100 hover:bg-zinc-800"
                             }`}
